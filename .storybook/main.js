@@ -4,9 +4,13 @@ const path = require("path");
 module.exports = {
     stories: ["../src/**/*.stories.tsx"],
     addons: [
-        "@storybook/addon-actions/register",
-        "@storybook/addon-viewport/register",
+        "@storybook/addon-actions",
+        "@storybook/addon-viewport",
     ],
+    framework: {
+        name: "@storybook/react-webpack5",
+        options: {},
+    },
     webpackFinal: async (config) => {
         config.module.rules.push({
             exclude: /node_modules/,
