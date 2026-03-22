@@ -11,16 +11,12 @@ jobs:
 
         steps:
             - name: Checkout
-              uses: actions/checkout@v1
+              uses: actions/checkout@v4
 
-            - uses: actions/cache@v2
+            - uses: actions/setup-node@v4
               with:
-                  path: "**/node_modules"
-                  key: ${{ runner.os }}-modules-${{ hashFiles('**/yarn.lock') }}
-
-            - uses: actions/setup-node@v1.4.4
-              with:
-                  node-version: "16"
+                  node-version: "20"
+                  cache: yarn
 
             - name: Install dependencies
               run: yarn install --frozen-lockfile
